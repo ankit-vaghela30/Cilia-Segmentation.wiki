@@ -11,7 +11,7 @@
 ## gcloud create dataproc cluster command
 An example of the create command can be found below:
 
-```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --properties yarn:yarn.nodemanager.pmem-check-enabled=false --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3```
+```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3```
 
 Compare it with the tutorial link in 4th point above to understand different arg parameters.
 
@@ -27,10 +27,14 @@ You will have to add two args to the gcloud create command as below:
 
 ```gcloud beta dataproc clusters create <args> --master-accelerator type=nvidia-tesla-k80 --worker-accelerator type=nvidia-tesla-k80,count=4```
 
+Example:
+
+```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3 --master-accelerator type=nvidia-tesla-k80 --worker-accelerator type=nvidia-tesla-k80,count=3```
+
 This will attach the GPU to master and worker nodes.
 
 ### 2. Installing GPU drivers
-You will have to use one more initialization script in the ```--initialization-actions``` which is [this](https://github.com/ankit-vaghela30/Hastings-p4/blob/master/hastings/scripts/install-gpu-drivers.sh).
+You will have to use one more initialization script to install nvidia drivers in the ```--initialization-actions```. You will have to upload [this script](https://github.com/ankit-vaghela30/Hastings-p4/blob/master/hastings/scripts/install-gpu-drivers.sh) on your bucket and use it's ```gs://``` url in the ```--initialization-actions```.
 
 This script will install required drivers on the cluster.
 
@@ -41,5 +45,7 @@ I would highly recommend visiting this [tutorial](https://cloud.google.com/datap
 
 References:
 [1](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) Adding GPU to Cluster
+
 [2](https://cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create) gcloud create dataproc cluster command
+
 [3](https://cloud.google.com/sdk/downloads) Installing Google Cloud sdk 
