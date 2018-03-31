@@ -1,4 +1,4 @@
-## Types of GPUs
+## Types of GPUs supported
 1. Nvidia-Tesla-K80
 2. Nvidia-Tesla-p100
 
