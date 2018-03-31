@@ -25,9 +25,7 @@ Here, I want to mention that this feature is a Beta feature of Google so you wil
 
 You will have to add two args to the gcloud create command as below:
 
-```gcloud beta dataproc clusters create <args>
-  --master-accelerator type=nvidia-tesla-k80
-  --worker-accelerator type=nvidia-tesla-k80,count=4```
+```gcloud beta dataproc clusters create <args> --master-accelerator type=nvidia-tesla-k80 --worker-accelerator type=nvidia-tesla-k80,count=4```
 
 This will attach the GPU to master and worker nodes.
 
