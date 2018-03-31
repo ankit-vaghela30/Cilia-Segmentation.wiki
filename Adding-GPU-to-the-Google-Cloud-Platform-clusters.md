@@ -44,8 +44,9 @@ To verify that the drivers are installed properly, execute below command
 I would highly recommend visiting this [tutorial](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) and especially go to "Spark Configuration" and "Example GPU job" sections to see how to run the script.
 
 References:
-[1](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) Adding GPU to Cluster
 
-[2](https://cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create) gcloud create dataproc cluster command
+[[1]](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) Adding GPU to Cluster
 
-[3](https://cloud.google.com/sdk/downloads) Installing Google Cloud sdk 
+[[2]](https://cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create) gcloud create dataproc cluster command
+
+[[3]](https://cloud.google.com/sdk/downloads) Installing Google Cloud sdk 
