@@ -13,7 +13,7 @@ An example of the create command can be found below:
 
 ```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --properties yarn:yarn.nodemanager.pmem-check-enabled=false --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3```
 
-Compare it with the link I described in 4th point above to understand different parameters.
+Compare it with the tutorial link in 4th point above to understand different arg parameters.
 
 I want to weigh on specifically one arg which is ```--initialization-actions```. We can specify a .sh file which can install our choice of software while creation of the cluster. Take ```conda-dataproc-bootstrap.sh``` for an example, It installs conda environment for us while creating the cluster.
 
@@ -24,9 +24,10 @@ So if you have understood above requirements, we just have to do two things to a
 Here, I want to mention that this feature is a Beta feature of Google so you will have to use your create cluster command as ```gcloud beta ...``` instead of ```gcloud...```.
 
 You will have to add two args to the gcloud create command as below:
+
 ```gcloud beta dataproc clusters create <args> \
   --master-accelerator type=nvidia-tesla-k80 \
-  --worker-accelerator type=nvidia-tesla-k80,count=4 ```
+  --worker-accelerator type=nvidia-tesla-k80,count=4```
 
 This will attach the GPU to master and worker nodes.
 
