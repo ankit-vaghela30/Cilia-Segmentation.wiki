@@ -10,6 +10,7 @@
 
 ## gcloud create dataproc cluster command
 An example of the create command can be found below:
+
 ```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --properties yarn:yarn.nodemanager.pmem-check-enabled=false --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3```
 
 Compare it with the link I described in 4th point above to understand different parameters.
@@ -25,7 +26,7 @@ Here, I want to mention that this feature is a Beta feature of Google so you wil
 You will have to add two args to the gcloud create command as below:
 ```gcloud beta dataproc clusters create <args> \
   --master-accelerator type=nvidia-tesla-k80 \
-  --worker-accelerator type=nvidia-tesla-k80,count=4```
+  --worker-accelerator type=nvidia-tesla-k80,count=4 ```
 
 This will attach the GPU to master and worker nodes.
 
