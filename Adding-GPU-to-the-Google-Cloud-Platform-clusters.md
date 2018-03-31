@@ -39,6 +39,7 @@ You will have to use one more initialization script to install nvidia drivers in
 This script will install required drivers on the cluster.
 
 To verify that the drivers are installed properly, execute below command
+
 ```nvidia-smi```
 
 I would highly recommend visiting this [tutorial](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) and especially go to "Spark Configuration" and "Example GPU job" sections to see how to run the script.
