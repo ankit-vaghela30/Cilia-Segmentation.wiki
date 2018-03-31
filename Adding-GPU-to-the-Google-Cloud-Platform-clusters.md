@@ -1,4 +1,45 @@
-## How to begin
+## Types of GPUs
+1. Nvidia-Tesla-K80
+2. Nvidia-Tesla-p100
+
+## Before you begin
 1. You will need GPU quota in your project. Check your [quota.](https://console.cloud.google.com/compute/quotas?_ga=2.61936300.-1035402239.1516998484&_gac=1.60192223.1518732618.Cj0KCQiA_JTUBRD4ARIsAL7_VeW3q5_7T6gKXXNCoiSJruseGemQBmZ3U4QPS7v-36eWai1DRqdprVQaAj84EALw_wcB)
 2. In our project we have 0 GPU quota and if we are allowed to, we will have to request GPU quota.
-3. 
+3. You will not be able to create cluster with GPU through console, You will have to install Google cloud sdk on your local machine. Instructions can be found [here](https://cloud.google.com/sdk/downloads)
+4. You will have to learn how to create a Google cloud dataproc cluster using gcloud command. Go [here](https://cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create) for details.
+
+## gcloud create dataproc cluster command
+An example of the create command can be found below:
+```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --properties yarn:yarn.nodemanager.pmem-check-enabled=false --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3```
+
+Compare it with the link I described in 4th point above to understand different parameters.
+
+I want to weigh on specifically one arg which is ```--initialization-actions```. We can specify a .sh file which can install our choice of software while creation of the cluster. Take ```conda-dataproc-bootstrap.sh``` for an example, It installs conda environment for us while creating the cluster.
+
+## Let's add GPU to the cluster
+
+So if you have understood above requirements, we just have to do two things to attach GPU to the cluster:
+### 1. Attaching GPU to the cluster
+Here, I want to mention that this feature is a Beta feature of Google so you will have to use your create cluster command as ```gcloud beta ...``` instead of ```gcloud...```.
+
+You will have to add two args to the gcloud create command as below:
+```gcloud beta dataproc clusters create <args> \
+  --master-accelerator type=nvidia-tesla-k80 \
+  --worker-accelerator type=nvidia-tesla-k80,count=4```
+
+This will attach the GPU to master and worker nodes.
+
+### 2. Installing GPU drivers
+You will have to use one more initialization script in the ```--initialization-actions``` which is [this](https://github.com/ankit-vaghela30/Hastings-p4/blob/master/hastings/scripts/install-gpu-drivers.sh).
+
+This script will install required drivers on the cluster.
+
+To verify that the drivers are installed properly, execute below command
+```nvidia-smi```
+
+I would highly recommend visiting this [tutorial](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) and especially go to "Spark Configuration" and "Example GPU job" sections to see how to run the script.
+
+References:
+[1](https://cloud.google.com/dataproc/docs/concepts/compute/gpus) Adding GPU to Cluster
+[2](https://cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create) gcloud create dataproc cluster command
+[3](https://cloud.google.com/sdk/downloads) Installing Google Cloud sdk 
