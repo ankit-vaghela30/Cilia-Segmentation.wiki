@@ -29,7 +29,7 @@ You will have to add two args to the gcloud create command as below:
 
 Example:
 
-```gcloud dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3 --master-accelerator type=nvidia-tesla-k80 --worker-accelerator type=nvidia-tesla-k80,count=3```
+```gcloud beta dataproc clusters create ankit-31 --initialization-actions gs://uga-dsp/scripts/conda-dataproc-bootstrap.sh --master-boot-disk-size 500GB --master-machine-type custom-4-15360 --num-masters 1 --region us-east1 --scopes cloud-platform --worker-boot-disk-size 500GB --worker-machine-type custom-6-30720 --num-workers 3 --master-accelerator type=nvidia-tesla-k80 --worker-accelerator type=nvidia-tesla-k80,count=3```
 
 This will attach the GPU to master and worker nodes.
 
