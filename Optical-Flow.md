@@ -54,9 +54,16 @@ The Dense optical flow in OpenCV is based on [Gunner Farneback's algorithm](http
 | Threshold values | IoU |
 |------------------|-----|
 | 110              | 16  |
+| 100              |17.7 |
 
 * Discussion of the results
 <br/>The results are fairly okay given that we only used optical flow and some simple threshold and blurring filter. However, since optical flow is only capturing the motion between frames, it will not segment the cilia that don't move. Also, the bad focus of the video and unstable shooting (the camera drifting or the cells are moving in the video) leads to bad results. Also, bubbles in the background moves a lot in the video which introduces a lot of noise that's hard to remove in the final segmentation as well.
+
+## Other Ideas of Using Optical Flow
+
+We had this idea of using optical flow to increase one more label for the ground truth mask image. Because the upper part of cilia and lower part of cilia might have different motions. Also, there are cilia that moves dramatically and there are also cilia that don't really move. If, as what ground truth did, we assign the same label to all those cilia and use those masks for training the neural network, this could be problematic because those two different kinds of cilia are quite different pixel-wise.
+
+Then, if we make the use of optical flow to find the patches that move dramatically, then by finding the overlapping areas between ground truth and the one found by optical flow, we could be able to produce a forth label.
 
 ### Reference:
 [1] https://docs.opencv.org/3.3.1/db/d7f/tutorial_js_lucas_kanade.html
