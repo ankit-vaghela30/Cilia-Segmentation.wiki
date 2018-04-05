@@ -2,8 +2,6 @@
 
 Optical flow is the pattern of apparent motion of objects, surfaces, and edges in a visual scene caused by the relative motion between an observer and a scene in two consecutive frames.
 
-`img1`
-
 It works on several assumptions including:
 - **Brightness Constancy:** 
 <br/>One patch in frame 1 should look more or less the same as the corresponding patch in frame 2.
@@ -57,6 +55,7 @@ The Dense optical flow in OpenCV is based on [Gunner Farneback's algorithm](http
 | 100              |17.73|
 | 90               |18.97|
 | 80               |19.48|
+| 79               |19.48|
 | 78               |19.47|
 | 75               |19.40|
 | 70               |19.00|
