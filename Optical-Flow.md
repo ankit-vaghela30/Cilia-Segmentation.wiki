@@ -55,8 +55,9 @@ The Dense optical flow in OpenCV is based on [Gunner Farneback's algorithm](http
 | 100              |17.73|
 | 90               |18.97|
 | 85               |19.34|
-| 80               |19.48|
-| 79               |19.48|
+| 81               |19.48142|
+| 80               |19.48875|
+| 79               |19.48135|
 | 78               |19.47|
 | 75               |19.40|
 | 70               |19.00|
