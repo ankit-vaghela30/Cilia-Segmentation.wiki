@@ -56,6 +56,7 @@ The Dense optical flow in OpenCV is based on [Gunner Farneback's algorithm](http
 | 110              |16.02|
 | 100              |17.73|
 | 90               |18.97|
+| 80               |19.48|
 
 * Discussion of the results
 <br/>The results are fairly okay given that we only used optical flow and some simple threshold and blurring filter. However, since optical flow is only capturing the motion between frames, it will not segment the cilia that don't move. Also, the bad focus of the video and unstable shooting (the camera drifting or the cells are moving in the video) leads to bad results. Also, bubbles in the background moves a lot in the video which introduces a lot of noise that's hard to remove in the final segmentation as well.
