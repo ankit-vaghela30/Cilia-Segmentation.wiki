@@ -8,3 +8,4 @@
   * [Optical Flow](https://github.com/dsp-uga/Hastings-p4/wiki/Optical-Flow#optical-flow)
   * [Dense Optical Flow in OpenCV](https://github.com/dsp-uga/Hastings-p4/wiki/Optical-Flow#dense-optical-flow-in-opencv)
   * [Discussion of Optical Flow in this Project](https://github.com/dsp-uga/Hastings-p4/wiki/Optical-Flow#discussion-of-optical-flow-in-this-project)
+  * [Other Ideas of Using Optical Flow](https://github.com/dsp-uga/Hastings-p4/wiki/Optical-Flow#other-ideas-of-using-optical-flow)
