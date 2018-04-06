@@ -22,5 +22,9 @@ We got below sample prediction for our model:
 
 ## References:
 
+[[1]](https://arxiv.org/pdf/1707.06314.pdf) Fast, Simple Calcium Imaging Segmentation with Fully Convolutional Networks 
+
+[[2]](https://arxiv.org/abs/1505.04597) U-Net: Convolutional Networks for Biomedical Image Segmentation 
+
 
 
