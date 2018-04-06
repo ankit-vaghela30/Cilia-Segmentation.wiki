@@ -12,6 +12,8 @@ We save numpy array of images while preparing the data and then this array can b
 
 The implementation of the model is such that both Unet and Tiramisu use the same inputs and produce same outputs.
 
+Preprocessing was same as that of Unet implementation and details can be found [here](https://github.com/dsp-uga/Hastings-p4/wiki/Unet#preprocessing)
+
 ## Sample Prediction
 
 A sample prediction of the Tiramisu network trained on just one dataset is as below:
