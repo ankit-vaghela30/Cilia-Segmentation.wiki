@@ -18,7 +18,7 @@ We resized images to (256, 256) and normalized them by subtracting them by mean 
 
 We got below sample prediction for our model:
 
-<img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/frame0000.png" width="200"> <img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/unet_prediction_sample.png" width="200">
+<img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/frame0000.png" width="300"> <img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/unet_prediction_sample.png" width="300">
 
 ## References:
 
