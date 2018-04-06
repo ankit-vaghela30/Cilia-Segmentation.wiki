@@ -23,4 +23,5 @@ A sample prediction of the Tiramisu network trained on just one dataset is as be
 [[1]](https://github.com/fastai/courses/blob/master/deeplearning2/tiramisu-keras.ipynb) Tiramisu model of Jeremy Howard
 
 [[2]](http://www.shortscience.org/paper?bibtexKey=journals/corr/1611.09326) Model image link
+
 [[3]](https://arxiv.org/pdf/1611.09326.pdf) Original paper
