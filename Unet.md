@@ -4,6 +4,8 @@
 
 Our model is based on above Unet architecture. Unet is a deep learning network best suited for quick segmentation tasks.
 
+We built our Unet model using Keras functional API which is based on the research paper 'U-Net: Convolutional Networks for Biomedical Image Segmentation' by Ronneberger et al.[2], we added a few modification, which are, adding dropout layers in each block of Unet to avoid overfitting and adding batch normalization layer after each convolution layers to control large shift in data points. The strategy to add batch normalization and dropout is inspired from the paper 'Fast, Simple Calcium Imaging Segmentation with Fully Convolutional Networks' by Klibisz et al.[1]
+
 ## Preprocessing
 
 ### Mask creation
@@ -25,6 +27,3 @@ We got below sample prediction for our model:
 [[1]](https://arxiv.org/pdf/1707.06314.pdf) Fast, Simple Calcium Imaging Segmentation with Fully Convolutional Networks 
 
 [[2]](https://arxiv.org/abs/1505.04597) U-Net: Convolutional Networks for Biomedical Image Segmentation 
-
-
-
