@@ -18,7 +18,7 @@ Preprocessing was same as that of Unet implementation and details can be found [
 
 A sample prediction of the Tiramisu network trained on just one dataset is as below:
 
-<img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/tiramisu.png" width='500'>
+<img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/frame0098.png" width='300'> <img src="https://github.com/dsp-uga/Hastings-p4/blob/master/media/tiramisu.png" width='300'>
 
 ## References
 
